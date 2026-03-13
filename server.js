@@ -19,9 +19,13 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Routes
+// Routes (with /api prefix)
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tasks', require('./routes/tasks'));
+
+// Routes (without /api prefix fallback for strict domain connections)
+app.use('/auth', require('./routes/auth'));
+app.use('/tasks', require('./routes/tasks'));
 
 // Health check
 app.get('/', (req, res) => res.json({ status: 'OK', message: 'API is running' }));
